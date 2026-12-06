@@ -1,17 +1,65 @@
-@JobTracker.Api_HostAddress = http://localhost:5080
+@host = http://localhost:5080
+@token = paste-the-token-from-register-or-login-here
 
 ### Is the API up?
-GET {{JobTracker.Api_HostAddress}}/api/health
-Accept: application/json
+GET {{host}}/api/health
 
-### All job applications
-GET {{JobTracker.Api_HostAddress}}/api/jobs
-Accept: application/json
+### Create an account (returns a token)
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-### One job application
-GET {{JobTracker.Api_HostAddress}}/api/jobs/2
-Accept: application/json
+{
+  "email": "me@example.com",
+  "password": "Passw0rd!"
+}
 
-### An id that does not exist (expects 404)
-GET {{JobTracker.Api_HostAddress}}/api/jobs/99
-Accept: application/json
+### Sign in (returns a token)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "me@example.com",
+  "password": "Passw0rd!"
+}
+
+### My applications
+GET {{host}}/api/jobs
+Authorization: Bearer {{token}}
+
+### Filter by status and search text
+GET {{host}}/api/jobs?status=Interview&search=nile
+Authorization: Bearer {{token}}
+
+### One application
+GET {{host}}/api/jobs/1
+Authorization: Bearer {{token}}
+
+### Add an application
+POST {{host}}/api/jobs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "company": "Nile Software",
+  "position": "Junior .NET Developer",
+  "status": "Applied",
+  "appliedOn": "2026-12-06",
+  "notes": "Sent the CV through their website."
+}
+
+### Update an application
+PUT {{host}}/api/jobs/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "company": "Nile Software",
+  "position": "Junior .NET Developer",
+  "status": "Interview",
+  "appliedOn": "2026-12-06",
+  "notes": "Technical interview booked for Sunday."
+}
+
+### Delete an application
+DELETE {{host}}/api/jobs/1
+Authorization: Bearer {{token}}
