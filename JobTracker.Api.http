@@ -1,0 +1,17 @@
+@JobTracker.Api_HostAddress = http://localhost:5080
+
+### Is the API up?
+GET {{JobTracker.Api_HostAddress}}/api/health
+Accept: application/json
+
+### All job applications
+GET {{JobTracker.Api_HostAddress}}/api/jobs
+Accept: application/json
+
+### One job application
+GET {{JobTracker.Api_HostAddress}}/api/jobs/2
+Accept: application/json
+
+### An id that does not exist (expects 404)
+GET {{JobTracker.Api_HostAddress}}/api/jobs/99
+Accept: application/json
