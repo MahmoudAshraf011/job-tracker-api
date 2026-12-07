@@ -57,6 +57,9 @@ if (!app.Environment.IsEnvironment("Testing"))
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    // Swagger UI over the OpenAPI document above, so every endpoint can be tried from a browser.
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Job Tracker API v1"));
 }
 
 app.UseAuthentication();
