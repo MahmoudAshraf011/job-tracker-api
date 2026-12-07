@@ -1,5 +1,12 @@
 # Job Tracker API
 
+**Live demo:** <https://job-tracker-api-1l44.onrender.com>
+
+- Health check: <https://job-tracker-api-1l44.onrender.com/api/health>
+- Swagger UI: <https://job-tracker-api-1l44.onrender.com/swagger/index.html>
+
+The demo runs on a free Render instance, so it sleeps after 15 minutes without traffic and takes about a minute to wake up. Its SQLite file lives on the container's temporary disk, so any accounts and applications you create there disappear when the service restarts.
+
 A REST API for tracking job applications: which company I applied to, for which position, the current status, and short notes. Every user has an account and sees only their own applications.
 
 Built with ASP.NET Core 9, EF Core (SQLite) and JWT authentication.
