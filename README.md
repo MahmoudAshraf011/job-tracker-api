@@ -44,7 +44,7 @@ cd job-tracker-api
 dotnet run --urls http://localhost:5080
 ```
 
-Then open `http://localhost:5080/api/health`. The OpenAPI document is at `http://localhost:5080/openapi/v1.json`, and `JobTracker.Api.http` has ready-made requests for Visual Studio or the VS Code REST Client.
+Then open `http://localhost:5080/swagger`. The app starts on `http://localhost:5080`, and the Swagger page lists every endpoint and lets you call it from the browser (Authorize takes the token from register or login). The OpenAPI document is at `http://localhost:5080/openapi/v1.json`, and `JobTracker.Api.http` has ready-made requests for Visual Studio or the VS Code REST Client.
 
 Typical first call:
 
