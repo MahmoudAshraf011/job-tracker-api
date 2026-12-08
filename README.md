@@ -11,6 +11,16 @@ A REST API for tracking job applications: which company I applied to, for which 
 
 Built with ASP.NET Core 9, EF Core (SQLite) and JWT authentication.
 
+## Screenshots
+
+Swagger UI, with every endpoint listed:
+
+![Swagger UI](docs/screenshots/swagger.png)
+
+The health check response from the live deployment:
+
+![Health check response](docs/screenshots/health.png)
+
 ## Endpoints
 
 | Method | Route | Auth | Description |
